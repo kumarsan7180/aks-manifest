@@ -1,0 +1,16 @@
+apiVersion: azmonitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: nginx-monitor
+  namespace: app-routing-system
+spec:
+  labelLimit: 63
+  labelNameLengthLimit: 511
+  labelValueLengthLimit: 1023
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: ingress-controller
+      app.kubernetes.io/managed-by: aks-app-routing-operator
+      app.kubernetes.io/name: nginx
+  endpoints:
+  - port: prometheus

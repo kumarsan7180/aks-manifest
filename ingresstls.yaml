@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    kubernetes.azure.com/tls-cert-keyvault-uri: https://my-keyvault-7180.vault.azure.net/certificates/my-ingress-cert/c70b8c89fc3943d98407db373208553d
+  namespace: aks-store
+  name: my-ingress-for-aks-store-host
+spec:
+  ingressClassName: webapprouting.kubernetes.azure.com
+  rules:
+  - host: pro3stack.com
+    http:
+      paths:
+      - backend:
+          service:
+            name: aks-store
+            port:
+              number: 80
+        path: /
+        pathType: Prefix
+  tls:
+  - hosts:
+    - pro3stack.com
+    secretName: keyvault-my-ingress-for-aks-store-host
+
+
